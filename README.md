@@ -1,6 +1,6 @@
 # WDFExport Assessment Tool
 
-Browser-basiertes Tool zur automatischen Analyse und Routing-Bewertung von ST4 Automation Workflow-Exporten (.wfdexport).
+Browser-basiertes Tool zur automatischen Analyse und Routing-Bewertung von ST4 Automation Workflow-Exporten (.wfdexport).-
 
 ## Architektur-Übersicht
 
@@ -135,126 +135,126 @@ FUNCTION routeToLane(features, score):
 
 ```json
 {
-	"version": "1.0",
-	"metadata": {
-		"toolVersion": "1.0.0",
-		"timestamp": "2026-05-01T14:30:00Z",
-		"fileName": "example-publishing.wfdexport",
-		"fileSizeKB": 113.6,
-		"fileHash": "sha256:abc123..."
-	},
-	"workflowIdentification": {
-		"name": "Server-side production",
-		"displayName": { "de": "...", "en": "Server-side production" },
-		"type": "TopLevelWorkflow",
-		"version": "2021 SP2 v1"
-	},
-	"featureExtraction": {
-		"scripts": [
-			{
-				"name": "DM.ProduceDocument",
-				"usage": "Server",
-				"occurrences": 2
-			},
-			{ "name": "WF.SendMail", "usage": "Server", "occurrences": 1 }
-		],
-		"scriptCount": 8,
-		"hasDialogs": true,
-		"dialogCount": 3,
-		"hasSTPath": true,
-		"stpathExpressions": [
-			{
-				"location": "decision-pattern",
-				"expression": "field::*[@name='Status']/@value = 'approved'"
-			},
-			{
-				"location": "is-visible-pattern",
-				"expression": "node()[class::TextNode]"
-			}
-		],
-		"decisions": 2,
-		"subworkflows": [],
-		"transitions": 15,
-		"fields": [
-			{ "name": "DocumentNodes", "type": "LinkedNodes" },
-			{ "name": "Status", "type": "Selection" }
-		],
-		"externalIntegrations": ["E-Mail", "Produktion"],
-		"nonCloudMechanisms": [
-			"Client-Commands",
-			"Client-Info (cinfo:)",
-			"Server-Produktion"
-		]
-	},
-	"scoring": {
-		"totalScore": 52,
-		"breakdown": [
-			{ "criterion": "Script count", "value": 8, "points": 8 },
-			{ "criterion": "User tasks", "value": 3, "points": 6 },
-			{ "criterion": "Decisions", "value": 2, "points": 4 },
-			{ "criterion": "Transitions (density)", "value": 15, "points": 5 },
-			{ "criterion": "File size > 80KB", "value": true, "points": 5 },
-			{ "criterion": "External integrations", "value": 2, "points": 2 }
-		],
-		"complexity": "High"
-	},
-	"routing": {
-		"lane": "Outsourced",
-		"confidence": 92,
-		"primaryReasons": [
-			"Score > 50 (52)",
-			"Server-Produktion vorhanden",
-			"Client-Commands vorhanden",
-			"Kombination aus Produktion + E-Mail + Dialoge"
-		],
-		"appliedRule": "Rule 2: Score > 50 AND multiple non-cloud mechanisms (3)"
-	},
-	"migrationAnalysis": {
-		"scriptMigrationStatus": [
-			{
-				"script": "DM.ProduceDocument",
-				"status": "available",
-				"cloudEquivalent": "GraphQL Mutation (Production Services)",
-				"notes": "Should work => Depends on Franz / No difference anymore between client and serverside"
-			},
-			{
-				"script": "WF.SendMail",
-				"status": "available",
-				"cloudEquivalent": "Mail Connector in Camunda",
-				"notes": "https://docs.camunda.io/docs/components/connectors/out-of-the-box-connectors/email/"
-			},
-			{
-				"script": "DMC.OutputMessage",
-				"status": "deprecated",
-				"cloudEquivalent": "Camunda Notifications",
-				"notes": "From a user perspective: Do we need this anymore?"
-			}
-		],
-		"migrationReadiness": {
-			"scriptsWithCloudEquivalent": 6,
-			"scriptsNeedingWork": 1,
-			"scriptsUnsupported": 1,
-			"overallReadiness": "75%"
-		}
-	},
-	"recommendations": [
-		{
-			"priority": 1,
-			"action": "Produktions-Integration klären",
-			"detail": "DM.ProduceDocument → GraphQL Mutation. Async-Pattern (Polling/Webhook) mit Team Server abstimmen."
-		},
-		{
-			"priority": 2,
-			"action": "Client-Commands ersetzen",
-			"detail": "DMC.OutputMessage → Camunda Notifications. Kein Client-Kontext mehr verfügbar."
-		},
-		{
-			"priority": 3,
-			"action": "Workflow-Redesign empfohlen",
-			"detail": "Score 52 → Vollständiges Redesign statt 1:1-Migration. Business-Logik extrahieren."
-		}
-	],
-	"summary": "Workflow 'Server-side production' (Score: 52, High) wird der Lane 'Outsourced' zugewiesen. 6 von 8 Scripts haben Cloud-Äquivalente. Hauptblocker: Server-Produktion (async-Pattern nötig) und Client-Commands (kein Client-Kontext in Cloud). Empfehlung: Redesign durch IT-/Automatisierungsexperten."
+  "version": "1.0",
+  "metadata": {
+    "toolVersion": "1.0.0",
+    "timestamp": "2026-05-01T14:30:00Z",
+    "fileName": "example-publishing.wfdexport",
+    "fileSizeKB": 113.6,
+    "fileHash": "sha256:abc123..."
+  },
+  "workflowIdentification": {
+    "name": "Server-side production",
+    "displayName": { "de": "...", "en": "Server-side production" },
+    "type": "TopLevelWorkflow",
+    "version": "2021 SP2 v1"
+  },
+  "featureExtraction": {
+    "scripts": [
+      {
+        "name": "DM.ProduceDocument",
+        "usage": "Server",
+        "occurrences": 2
+      },
+      { "name": "WF.SendMail", "usage": "Server", "occurrences": 1 }
+    ],
+    "scriptCount": 8,
+    "hasDialogs": true,
+    "dialogCount": 3,
+    "hasSTPath": true,
+    "stpathExpressions": [
+      {
+        "location": "decision-pattern",
+        "expression": "field::*[@name='Status']/@value = 'approved'"
+      },
+      {
+        "location": "is-visible-pattern",
+        "expression": "node()[class::TextNode]"
+      }
+    ],
+    "decisions": 2,
+    "subworkflows": [],
+    "transitions": 15,
+    "fields": [
+      { "name": "DocumentNodes", "type": "LinkedNodes" },
+      { "name": "Status", "type": "Selection" }
+    ],
+    "externalIntegrations": ["E-Mail", "Produktion"],
+    "nonCloudMechanisms": [
+      "Client-Commands",
+      "Client-Info (cinfo:)",
+      "Server-Produktion"
+    ]
+  },
+  "scoring": {
+    "totalScore": 52,
+    "breakdown": [
+      { "criterion": "Script count", "value": 8, "points": 8 },
+      { "criterion": "User tasks", "value": 3, "points": 6 },
+      { "criterion": "Decisions", "value": 2, "points": 4 },
+      { "criterion": "Transitions (density)", "value": 15, "points": 5 },
+      { "criterion": "File size > 80KB", "value": true, "points": 5 },
+      { "criterion": "External integrations", "value": 2, "points": 2 }
+    ],
+    "complexity": "High"
+  },
+  "routing": {
+    "lane": "Outsourced",
+    "confidence": 92,
+    "primaryReasons": [
+      "Score > 50 (52)",
+      "Server-Produktion vorhanden",
+      "Client-Commands vorhanden",
+      "Kombination aus Produktion + E-Mail + Dialoge"
+    ],
+    "appliedRule": "Rule 2: Score > 50 AND multiple non-cloud mechanisms (3)"
+  },
+  "migrationAnalysis": {
+    "scriptMigrationStatus": [
+      {
+        "script": "DM.ProduceDocument",
+        "status": "available",
+        "cloudEquivalent": "GraphQL Mutation (Production Services)",
+        "notes": "Should work => Depends on Franz / No difference anymore between client and serverside"
+      },
+      {
+        "script": "WF.SendMail",
+        "status": "available",
+        "cloudEquivalent": "Mail Connector in Camunda",
+        "notes": "https://docs.camunda.io/docs/components/connectors/out-of-the-box-connectors/email/"
+      },
+      {
+        "script": "DMC.OutputMessage",
+        "status": "deprecated",
+        "cloudEquivalent": "Camunda Notifications",
+        "notes": "From a user perspective: Do we need this anymore?"
+      }
+    ],
+    "migrationReadiness": {
+      "scriptsWithCloudEquivalent": 6,
+      "scriptsNeedingWork": 1,
+      "scriptsUnsupported": 1,
+      "overallReadiness": "75%"
+    }
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Produktions-Integration klären",
+      "detail": "DM.ProduceDocument → GraphQL Mutation. Async-Pattern (Polling/Webhook) mit Team Server abstimmen."
+    },
+    {
+      "priority": 2,
+      "action": "Client-Commands ersetzen",
+      "detail": "DMC.OutputMessage → Camunda Notifications. Kein Client-Kontext mehr verfügbar."
+    },
+    {
+      "priority": 3,
+      "action": "Workflow-Redesign empfohlen",
+      "detail": "Score 52 → Vollständiges Redesign statt 1:1-Migration. Business-Logik extrahieren."
+    }
+  ],
+  "summary": "Workflow 'Server-side production' (Score: 52, High) wird der Lane 'Outsourced' zugewiesen. 6 von 8 Scripts haben Cloud-Äquivalente. Hauptblocker: Server-Produktion (async-Pattern nötig) und Client-Commands (kein Client-Kontext in Cloud). Empfehlung: Redesign durch IT-/Automatisierungsexperten."
 }
 ```
 
@@ -263,47 +263,47 @@ FUNCTION routeToLane(features, score):
 ## Implementierungs-Checkliste
 
 - [ ] **Phase 1: Setup**
-    - [ ] Projekt-Struktur erstellen (HTML, CSS, JS Module)
-    - [ ] Build-Tool optional (funktioniert auch ohne)
-    - [ ] Test-Framework einrichten (Vitest oder plain assertions)
+  - [ ] Projekt-Struktur erstellen (HTML, CSS, JS Module)
+  - [ ] Build-Tool optional (funktioniert auch ohne)
+  - [ ] Test-Framework einrichten (Vitest oder plain assertions)
 
 - [ ] **Phase 2: Knowledge Base**
-    - [ ] Script-Mapping-Daten aus CSV importieren
-    - [ ] Routing-Regeln formalisieren
-    - [ ] Pattern-Datenbank aufbauen
+  - [ ] Script-Mapping-Daten aus CSV importieren
+  - [ ] Routing-Regeln formalisieren
+  - [ ] Pattern-Datenbank aufbauen
 
 - [ ] **Phase 3: Parser**
-    - [ ] XML-Parser für .wfdexport implementieren
-    - [ ] Feature-Extraktion (Scripts, Dialoge, STPath, etc.)
-    - [ ] Edge-Cases testen (leere Dateien, ungültiges XML, sehr große Dateien)
+  - [ ] XML-Parser für .wfdexport implementieren
+  - [ ] Feature-Extraktion (Scripts, Dialoge, STPath, etc.)
+  - [ ] Edge-Cases testen (leere Dateien, ungültiges XML, sehr große Dateien)
 
 - [ ] **Phase 4: Scoring & Routing**
-    - [ ] Score-Berechnung implementieren
-    - [ ] Routing-Entscheidungsbaum implementieren
-    - [ ] Confidence-Berechnung
-    - [ ] Unit-Tests für alle Routing-Regeln
+  - [ ] Score-Berechnung implementieren
+  - [ ] Routing-Entscheidungsbaum implementieren
+  - [ ] Confidence-Berechnung
+  - [ ] Unit-Tests für alle Routing-Regeln
 
 - [ ] **Phase 5: UI**
-    - [ ] Upload-Komponente (Drag & Drop + File Picker)
-    - [ ] Fortschrittsanzeige bei Batch-Analyse
-    - [ ] Report-Darstellung (Accordion/Tabs)
-    - [ ] Batch-Übersicht (Tabelle aller Workflows)
+  - [ ] Upload-Komponente (Drag & Drop + File Picker)
+  - [ ] Fortschrittsanzeige bei Batch-Analyse
+  - [ ] Report-Darstellung (Accordion/Tabs)
+  - [ ] Batch-Übersicht (Tabelle aller Workflows)
 
 - [ ] **Phase 6: Report-Export**
-    - [ ] JSON-Export
-    - [ ] HTML-Report (druckbar als PDF)
-    - [ ] Markdown-Export
-    - [ ] Batch-CSV-Export
+  - [ ] JSON-Export
+  - [ ] HTML-Report (druckbar als PDF)
+  - [ ] Markdown-Export
+  - [ ] Batch-CSV-Export
 
 - [ ] **Phase 7: Testing & Validation**
-    - [ ] Gegen bekannte Workflows validieren (42 Legacy-Workflows)
-    - [ ] Ergebnisse mit manuellem Assessment vergleichen
-    - [ ] Performance-Test (große Dateien, viele Dateien)
+  - [ ] Gegen bekannte Workflows validieren (42 Legacy-Workflows)
+  - [ ] Ergebnisse mit manuellem Assessment vergleichen
+  - [ ] Performance-Test (große Dateien, viele Dateien)
 
 - [ ] **Phase 8: Deployment**
-    - [ ] Static Hosting (GitHub Pages, S3, oder intern)
-    - [ ] Keine Server-Komponente nötig
-    - [ ] Dokumentation fertigstellen
+  - [ ] Static Hosting (GitHub Pages, S3, oder intern)
+  - [ ] Keine Server-Komponente nötig
+  - [ ] Dokumentation fertigstellen
 
 ---
 
@@ -315,8 +315,8 @@ Das Tool ist eine reine Static Web App (HTML/CSS/JS). Es gibt keinen Backend-Ser
 
 1. Inhalt von AssessmentTool auf einen internen Windows-Server kopieren (z. B. nach C:\inetpub\st4-assessment).
 2. In IIS eine neue Website anlegen:
-    - Physical Path: C:\inetpub\st4-assessment
-    - Binding: HTTPS, interner Hostname (z. B. st4-assessment.intra)
+   - Physical Path: C:\inetpub\st4-assessment
+   - Binding: HTTPS, interner Hostname (z. B. st4-assessment.intra)
 3. Optional Zugriff mit Windows Authentication absichern.
 4. URL intern teilen und mit einigen Beispiel-.wfdexport-Dateien testen.
 
@@ -365,8 +365,8 @@ Empfohlenes Setup:
 2. Domain: assessment.eure-domain.tld
 3. TLS: Managed Certificate erzwingen (HTTPS only)
 4. Zugriffsschutz:
-    - Option A: Public read-only (niedrige Huerde, nur fuer unkritische Nutzung)
-    - Option B: Login pro Kunde (Entra External ID/B2C oder Identity Provider via OIDC)
+   - Option A: Public read-only (niedrige Huerde, nur fuer unkritische Nutzung)
+   - Option B: Login pro Kunde (Entra External ID/B2C oder Identity Provider via OIDC)
 5. Edge-Schutz: WAF/Rate Limiting (z. B. Azure Front Door WAF)
 
 Warum das gut passt:
