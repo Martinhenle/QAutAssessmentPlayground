@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ST4 Cloud Automation – Workflow Assessment Tool</title>
+		<style>
+			:root {
+				--primary: #1a56db;
+				--primary-light: #e1effe;
+				--success: #0e9f6e;
+				--success-light: #def7ec;
+				--warning: #ff5a1f;
+				--warning-light: #feecdc;
+				--danger: #e02424;
+				--danger-light: #fde8e8;
+				--neutral: #6b7280;
+				--neutral-light: #f3f4f6;
+				--bg: #ffffff;
+				--text: #1f2937;
+				--border: #e5e7eb;
+				--radius: 8px;
+				--shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family:
+					-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+					sans-serif;
+				color: var(--text);
+				background: var(--neutral-light);
+				line-height: 1.6;
+			}
+
+			.container {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 24px;
+			}
+
+			header {
+				background: var(--bg);
+				border-bottom: 1px solid var(--border);
+				padding: 16px 24px;
+				box-shadow: var(--shadow);
+			}
+
+			header h1 {
+				font-size: 1.25rem;
+				color: var(--primary);
+			}
+			header p {
+				font-size: 0.875rem;
+				color: var(--neutral);
+			}
+
+			/* Upload Zone */
+			.upload-zone {
+				border: 2px dashed var(--border);
+				border-radius: var(--radius);
+				padding: 48px;
+				text-align: center;
+				background: var(--bg);
+				transition: all 0.2s;
+				cursor: pointer;
+				margin: 24px 0;
+			}
+
+			.upload-zone:hover,
+			.upload-zone.dragover {
+				border-color: var(--primary);
+				background: var(--primary-light);
+			}
+
+			.upload-zone h2 {
+				font-size: 1.125rem;
+				margin-bottom: 8px;
+			}
+			.upload-zone p {
+				color: var(--neutral);
+				font-size: 0.875rem;
+			}
+
+			.upload-zone input[type="file"] {
+				display: none;
+			}
+
+			/* Progress */
+			.progress-bar {
+				width: 100%;
+				height: 4px;
+				background: var(--border);
+				border-radius: 2px;
+				overflow: hidden;
+				margin: 16px 0;
+				display: none;
+			}
+
+			.progress-bar .fill {
+				height: 100%;
+				background: var(--primary);
+				transition: width 0.3s;
+				width: 0%;
+			}
+
+			/* Results Section */
+			.results {
+				display: none;
+			}
+
+			.summary-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+				gap: 16px;
+				margin: 24px 0;
+			}
+
+			.card {
+				background: var(--bg);
+				border-radius: var(--radius);
+				padding: 20px;
+				box-shadow: var(--shadow);
+				border-left: 4px solid var(--neutral);
+			}
+
+			.card.automatic {
+				border-left-color: var(--success);
+			}
+			.card.diy {
+				border-left-color: var(--primary);
+			}
+			.card.assisted {
+				border-left-color: var(--warning);
+			}
+			.card.outsourced {
+				border-left-color: var(--danger);
+			}
+
+			.card h3 {
+				font-size: 0.75rem;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: var(--neutral);
+			}
+			.card .value {
+				font-size: 2rem;
+				font-weight: 700;
+				margin: 4px 0;
+			}
+			.card .label {
+				font-size: 0.875rem;
+				color: var(--neutral);
+			}
+
+			/* Table */
+			.results-table {
+				width: 100%;
+				border-collapse: collapse;
+				background: var(--bg);
+				border-radius: var(--radius);
+				overflow: hidden;
+				box-shadow: var(--shadow);
+				margin: 24px 0;
+			}
+
+			.results-table th {
+				background: var(--neutral-light);
+				padding: 12px 16px;
+				text-align: left;
+				font-size: 0.75rem;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: var(--neutral);
+				border-bottom: 1px solid var(--border);
+			}
+
+			.results-table td {
+				padding: 12px 16px;
+				border-bottom: 1px solid var(--border);
+				font-size: 0.875rem;
+				vertical-align: top;
+			}
+
+			.results-table tr:hover {
+				background: var(--neutral-light);
+			}
+
+			/* Lane Badges */
+			.badge {
+				display: inline-block;
+				padding: 2px 8px;
+				border-radius: 4px;
+				font-size: 0.75rem;
+				font-weight: 600;
+			}
+
+			.badge-automatic {
+				background: var(--success-light);
+				color: var(--success);
+			}
+			.badge-diy {
+				background: var(--primary-light);
+				color: var(--primary);
+			}
+			.badge-assisted {
+				background: var(--warning-light);
+				color: var(--warning);
+			}
+			.badge-outsourced {
+				background: var(--danger-light);
+				color: var(--danger);
+			}
+			.badge-undecidable {
+				background: var(--neutral-light);
+				color: var(--neutral);
+			}
+
+			/* Detail Panel */
+			.detail-panel {
+				background: var(--bg);
+				border-radius: var(--radius);
+				padding: 24px;
+				box-shadow: var(--shadow);
+				margin: 24px 0;
+				display: none;
+			}
+
+			.detail-panel h2 {
+				margin-bottom: 16px;
+			}
+
+			.detail-section {
+				margin: 16px 0;
+				padding: 16px;
+				background: var(--neutral-light);
+				border-radius: var(--radius);
+			}
+
+			.detail-section h4 {
+				font-size: 0.75rem;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: var(--neutral);
+				margin-bottom: 8px;
+			}
+
+			.script-status {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 4px 0;
+				font-size: 0.875rem;
+			}
+
+			.script-status .dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+			}
+
+			.dot-available {
+				background: var(--success);
+			}
+			.dot-planned {
+				background: #fbbf24;
+			}
+			.dot-needs-work {
+				background: var(--warning);
+			}
+			.dot-unsupported {
+				background: var(--danger);
+			}
+			.dot-deprecated {
+				background: var(--neutral);
+			}
+
+			/* Buttons */
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 8px 16px;
+				border-radius: var(--radius);
+				font-size: 0.875rem;
+				font-weight: 500;
+				border: 1px solid var(--border);
+				background: var(--bg);
+				cursor: pointer;
+				transition: all 0.2s;
+			}
+
+			.btn:hover {
+				background: var(--neutral-light);
+			}
+			.btn-primary {
+				background: var(--primary);
+				color: white;
+				border-color: var(--primary);
+			}
+			.btn-primary:hover {
+				background: #1e40af;
+			}
+
+			.toolbar {
+				display: flex;
+				gap: 8px;
+				margin: 16px 0;
+				flex-wrap: wrap;
+			}
+
+			/* Score visualization */
+			.score-bar {
+				width: 60px;
+				height: 6px;
+				background: var(--border);
+				border-radius: 3px;
+				overflow: hidden;
+				display: inline-block;
+				vertical-align: middle;
+				margin-right: 8px;
+			}
+
+			.score-bar .fill {
+				height: 100%;
+				border-radius: 3px;
+			}
+
+			.score-low .fill {
+				background: var(--success);
+				width: 25%;
+			}
+			.score-medium .fill {
+				background: #fbbf24;
+				width: 50%;
+			}
+			.score-high .fill {
+				background: var(--danger);
+				width: 100%;
+			}
+
+			/* Responsive */
+			@media (max-width: 768px) {
+				.container {
+					padding: 16px;
+				}
+				.upload-zone {
+					padding: 32px 16px;
+				}
+				.summary-cards {
+					grid-template-columns: 1fr 1fr;
+				}
+				.results-table {
+					font-size: 0.75rem;
+				}
+				.results-table th,
+				.results-table td {
+					padding: 8px;
+				}
+			}
+
+			/* Print styles */
+			@media print {
+				header,
+				.upload-zone,
+				.toolbar {
+					display: none;
+				}
+				.results {
+					display: block !important;
+				}
+				.card {
+					break-inside: avoid;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>ST4 Cloud Automation – Workflow Assessment Tool</h1>
+			<p>
+				Automatische Analyse und Routing-Bewertung von .wfdexport
+				Workflow-Dateien
+			</p>
+		</header>
+
+		<div class="container">
+			<!-- Upload -->
+			<div class="upload-zone" id="uploadZone">
+				<h2>📁 .wfdexport Dateien hochladen</h2>
+				<p>Dateien hierher ziehen oder klicken zum Auswählen</p>
+				<p
+					style="
+						margin-top: 8px;
+						font-size: 0.75rem;
+						color: var(--neutral);
+					"
+				>
+					Unterstützt: .wfdexport (XML) • Mehrere Dateien möglich •
+					Daten bleiben lokal
+				</p>
+				<input
+					type="file"
+					id="fileInput"
+					accept=".wfdexport,.xml"
+					multiple
+				/>
+			</div>
+
+			<div class="progress-bar" id="progressBar">
+				<div class="fill" id="progressFill"></div>
+			</div>
+
+			<!-- Results -->
+			<div class="results" id="results">
+				<h2>Assessment-Ergebnis</h2>
+
+				<div class="summary-cards" id="summaryCards"></div>
+
+				<div class="toolbar">
+					<button class="btn btn-primary" onclick="exportJSON()">
+						📥 JSON Export
+					</button>
+					<button class="btn" onclick="exportMarkdown()">
+						📄 Markdown Export
+					</button>
+					<button class="btn" onclick="window.print()">
+						🖨️ Drucken / PDF
+					</button>
+					<button class="btn" onclick="resetTool()">
+						🔄 Neue Analyse
+					</button>
+				</div>
+
+				<table class="results-table" id="resultsTable">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>Workflow</th>
+							<th>Score</th>
+							<th>Lane</th>
+							<th>Scripts</th>
+							<th>Dialoge</th>
+							<th>Hauptgründe</th>
+						</tr>
+					</thead>
+					<tbody id="resultsBody"></tbody>
+				</table>
+
+				<!-- Detail Panel (shown when clicking a row) -->
+				<div class="detail-panel" id="detailPanel"></div>
+			</div>
+		</div>
+
+		<script type="module" src="src/app.js"></script>
+	</body>
+</html>
